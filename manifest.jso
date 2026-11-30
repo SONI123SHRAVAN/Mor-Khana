@@ -1,4 +1,4 @@
-
+{
   "background_color": "rgb(28, 234, 122)",
   "dir": "ltr",
   "display": "standalone",
@@ -9,3 +9,4 @@
   "start_url": "/",
   "theme_color": "hsl(183, 82%, 50%)",
   "id": "Mor-Khana "
+}
