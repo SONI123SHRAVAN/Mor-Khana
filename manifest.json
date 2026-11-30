@@ -5,9 +5,15 @@
   "name": "soni123shravan.github",
   "orientation": "any",
   "scope": "/",
-  "short_name": "soni123shravan.github",
+  "short_name": "soni123shravan.githu",
   "start_url": "/",
   "theme_color": "#d5c324",
   "id": "Mor Khana",
+  "icons": [
+    {
+      "src": "imresizer-resize-file_0000000084bc8208b224db5e10f34632.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
 }
-imresizer-resize-file_0000000084bc8208b224db5e10f34632.jpg
