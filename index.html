@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#16a34a" />
+  <title>MOR KHANA Rider — Korba</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --primary-light: #dcfce7;
+      --danger: #dc2626;
+      --blue: #2563eb;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 24px;
+    }
+
+    .top-bar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .status-pill.online {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #86efac;
+    }
+
+    .status-pill.offline {
+      background: #f3f4f6;
+      color: #4b5563;
+      border: 1px solid #d1d5db;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+    }
+
+    .status-pill.offline .dot {
+      background: #9ca3af;
+      box-shadow: none;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-value.money {
+      color: var(--primary-dark);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .order-badge {
+      background: #eff6ff;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .payout-chip {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .route-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f9fafb;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px dashed #d1d5db;
+      margin-bottom: 14px;
+    }
+
+    .route-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+
+    .route-label {
+      font-weight: 700;
+      min-width: 58px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .route-dist {
+      color: var(--muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: var(--text);
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .otp-section {
+      margin-bottom: 12px;
+    }
+
+    .otp-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .otp-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 10px;
+      text-align: center;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+    }
+
+    .otp-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+    }
+
+    .btn-complete {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-complete:active {
+      transform: scale(0.99);
+    }
+
+    .utility-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn-utility {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-emergency {
+      width: 100%;
+      background: var(--danger);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+    }
+
+    .no-order {
+      text-align: center;
+      padding: 18px 8px;
+    }
+
+    .no-order p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .btn-next {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 50;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      width: 100%;
+      background: #111827;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-title">MOR KHANA Rider</span>
+        <span class="brand-sub">कोरबा डिलीवरी पोर्टल</span>
+      </div>
+      <button id="statusBtn" class="status-pill online" onclick="toggleStatus()">
+        <span class="dot"></span>
+        <span id="statusText">Online</span>
+      </button>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">आज की कमाई</div>
+        <div id="todayEarnings" class="stat-value money">₹640</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">इस माह</div>
+        <div id="monthEarnings" class="stat-value">₹14,820</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">रेटिंग</div>
+        <div class="stat-value">4.8 ★</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">काम के घंटे</div>
+        <div id="workHours" class="stat-value">6.5h</div>
+      </div>
+    </section>
+
+    <main class="card" id="deliveryCard">
+      <div id="activeOrderView">
+        <div class="card-header">
+          <span class="order-badge">📍 Active Delivery: <span id="orderId">#MK-1042</span></span>
+          <span class="payout-chip" id="orderPayout">+₹45</span>
+        </div>
+
+        <div class="route-box">
+          <div class="route-row">
+            <span class="route-label">Pickup:</span>
+            <span id="pickupLoc">देसी स्वाद भोजनालय</span>
+            <span class="route-dist" id="pickupDist">(1.2 km)</span>
+          </div>
+          <div class="route-row">
+            <span class="route-label">Drop:</span>
+            <span id="dropLoc">शांति नगर, कोरबा</span>
+            <span class="route-dist" id="dropDist">(3.4 km)</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-secondary" onclick="openMaps()">🗺️ Maps</button>
+          <button class="btn-secondary" onclick="callParty('Restaurant')">📞 Restaurant</button>
+          <button class="btn-secondary" onclick="callParty('Customer')">📞 Cust</button>
+        </div>
+
+        <div class="otp-section">
+          <label for="otpInput" class="otp-label">🔐 Enter Delivery OTP</label>
+          <input
+            id="otpInput"
+            class="otp-input"
+            type="tel"
+            maxlength="4"
+            placeholder="_ _ _ _"
+            inputmode="numeric"
+          />
+        </div>
+
+        <button class="btn-complete" onclick="completeDelivery()">✅ Complete Delivery</button>
+      </div>
+
+      <div id="noOrderView" class="no-order" style="display: none;">
+        <p>अभी कोई Active Delivery नहीं है। नया ऑर्डर लेने के लिए नीचे क्लिक करें।</p>
+        <button class="btn-next" onclick="loadNextOrder()">नया ऑर्डर लोड करें</button>
+      </div>
+    </main>
+
+    <section class="utility-grid">
+      <button class="btn-utility" onclick="openWallet()">💼 Wallet</button>
+      <button class="btn-utility" onclick="withdrawFunds()">💸 Withdraw</button>
+      <button class="btn-utility" onclick="openModal('❓ Rider Help', 'MOR KHANA कोरबा सपोर्ट हेल्पलाइन:<br><b>+91 77590 00000</b><br>ऑर्डर या पेमेंट समस्या के लिए संपर्क करें।')">❓ Help</button>
+    </section>
+
+    <button class="btn-emergency" onclick="triggerEmergency()">🚨 EMERGENCY BUTTON</button>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div id="modalTitle" class="modal-title"></div>
+      <div id="modalBody" class="modal-body"></div>
+      <button class="modal-close" onclick="closeModal()">ठीक है</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "mor_khana_rider_state_v1";
+
+    const orders = [
+      {
+        id: "#MK-1042",
+        pickup: "देसी स्वाद भोजनालय",
+        pickupDist: "(1.2 km)",
+        drop: "शांति नगर, कोरबा",
+        dropDist: "(3.4 km)",
+        payout: 45
+      },
+      {
+        id: "#MK-1043",
+        pickup: "छत्तीसगढ़ी रसोई, टीपी नगर",
+        pickupDist: "(0.9 km)",
+        drop: "सीतामढ़ी, कोरबा",
+        dropDist: "(2.7 km)",
+        payout: 40
+      }
+    ];
+
+    const defaultState = {
+      isOnline: true,
+      todayEarnings: 640,
+      monthEarnings: 14820,
+      workHours: "6.5h",
+      currentOrderIndex: 0,
+      hasActiveOrder: true,
+      withdrawals: []
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? { ...defaultState, ...JSON.parse(saved) } : { ...defaultState };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // ignore storage quota errors
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function openModal(title, htmlBody) {
+      document.getElementById("modalTitle").innerHTML = title;
+      document.getElementById("modalBody").innerHTML = htmlBody;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function renderUI() {
+      const btn = document.getElementById("statusBtn");
+      const txt = document.getElementById("statusText");
+      if (state.isOnline) {
+        btn.className = "status-pill online";
+        txt.textContent = "Online";
+      } else {
+        btn.className = "status-pill offline";
+        txt.textContent = "Offline";
+      }
+
+      document.getElementById("todayEarnings").textContent = "₹" + state.todayEarnings.toLocaleString("en-IN");
+      document.getElementById("monthEarnings").textContent = "₹" + state.monthEarnings.toLocaleString("en-IN");
+      document.getElementById("workHours").textContent = state.workHours;
+
+      const order = orders[state.currentOrderIndex % orders.length];
+      if (state.hasActiveOrder) {
+        document.getElementById("activeOrderView").style.display = "block";
+        document.getElementById("noOrderView").style.display = "none";
+        document.getElementById("orderId").textContent = order.id;
+        document.getElementById("pickupLoc").textContent = order.pickup;
+        document.getElementById("pickupDist").textContent = order.pickupDist;
+        document.getElementById("dropLoc").textContent = order.drop;
+        document.getElementById("dropDist").textContent = order.dropDist;
+        document.getElementById("orderPayout").textContent = "+₹" + order.payout;
+      } else {
+        document.getElementById("activeOrderView").style.display = "none";
+        document.getElementById("noOrderView").style.display = "block";
+      }
+    }
+
+    function toggleStatus() {
+      state.isOnline = !state.isOnline;
+      saveState();
+      renderUI();
+      showToast(state.isOnline ? "आप अब Online हैं — ऑर्डर मिल सकते हैं" : "आप अब Offline हैं");
+    }
+
+    function openMaps() {
+      const order = orders[state.currentOrderIndex % orders.length];
+      const query = encodeURIComponent(`${order.drop}, Korba, Chhattisgarh`);
+      window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, "_blank");
+    }
+
+    function callParty(party) {
+      const label = party === "Restaurant" ? "रेस्टोरेंट" : "ग्राहक (Customer)";
+      showToast(`${label} को कॉल कनेक्ट किया जा रहा है...`);
+    }
+
+    function completeDelivery() {
+      const otpVal = document.getElementById("otpInput").value.trim();
+      const order = orders[state.currentOrderIndex % orders.length];
+
+      if (otpVal.length < 4) {
+        showToast("कृपया 4 अंकों का Delivery OTP दर्ज करें");
+        return;
+      }
+
+      state.todayEarnings += order.payout;
+      state.monthEarnings += order.payout;
+      state.hasActiveOrder = false;
+      document.getElementById("otpInput").value = "";
+
+      saveState();
+      renderUI();
+      showToast(`डिलीवरी ${order.id} पूरी हुई! +₹${order.payout} जुड़े`);
+    }
+
+    function loadNextOrder() {
+      if (!state.isOnline) {
+        showToast("पहले Online स्टेटस चालू करें");
+        return;
+      }
+      state.currentOrderIndex = (state.currentOrderIndex + 1) % orders.length;
+      state.hasActiveOrder = true;
+      saveState();
+      renderUI();
+      showToast("नया ऑर्डर असाइन हो गया है");
+    }
+
+    function openWallet() {
+      const historyHtml = state.withdrawals.length
+        ? "<br><br><b>हाल की निकासी:</b><br>" +
+          state.withdrawals
+            .slice()
+            .reverse()
+            .map((w) => `• ₹${w.amount} (${w.time})`)
+            .join("<br>")
+        : "<br><br>अभी कोई निकासी नहीं हुई है।";
+
+      openModal(
+        "💼 Wallet",
+        `आज का उपलब्ध बैलेंस: <b>₹${state.todayEarnings.toLocaleString("en-IN")}</b><br>इस माह की कुल कमाई: <b>₹${state.monthEarnings.toLocaleString("en-IN")}</b>${historyHtml}`
+      );
+    }
+
+    function withdrawFunds() {
+      if (state.todayEarnings <= 0) {
+        showToast("निकालने के लिए आज का बैलेंस उपलब्ध नहीं है");
+        return;
+      }
+      const amount = state.todayEarnings;
+      const nowTime = new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
+      state.withdrawals.push({ amount, time: nowTime });
+      state.todayEarnings = 0;
+      saveState();
+      renderUI();
+      openModal("💸 Withdrawal Request", `₹${amount} की निकासी अनुरोध सफलतापूर्वक दर्ज हो गई है।`);
+    }
+
+    function triggerEmergency() {
+      openModal(
+        "🚨 EMERGENCY ALERT",
+        "आपकी लाइव लोकेशन (कोरबा जोन) MOR KHANA सेफ्टी टीम को भेज दी गई है।<br><br><b>इमरजेंसी हेल्पलाइन: 112</b>"
+      );
+    }
+
+    renderUI();
+  </script>
+</body>
+</html>
