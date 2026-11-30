@@ -1,12 +1,12 @@
 {
-  "background_color": "rgb(28, 234, 122)",
+  "background_color": "#21c81f",
   "dir": "ltr",
   "display": "standalone",
-  "name": "Mor Khana",
+  "name": "soni123shravan.github",
   "orientation": "any",
   "scope": "/",
-  "short_name": "Mor Khana",
+  "short_name": "soni123shravan.github",
   "start_url": "/",
-  "theme_color": "hsl(183, 82%, 50%)",
-  "id": "Mor-Khana "
+  "theme_color": "#d5c324",
+  "id": "Mor Khana"
 }
